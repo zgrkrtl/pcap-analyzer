@@ -37,3 +37,13 @@ Sanal ortamı etkinleştir (proje kökünde):
 ```powershell
 .\backend\.venv\Scripts\Activate.ps1
 ```
+
+Paketleri kur (backend içinde, ortam etkinken):
+```powershell
+python -m pip install -r requirements.txt
+```
+
+Sunucuyu başlat (backend içinde, ortam etkinken):
+```powershell
+uvicorn main:app --reload
+```
