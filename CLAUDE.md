@@ -4,7 +4,7 @@ Kullanıcı .pcap/.pcapng yükler, backend Scapy ile analiz eder, sonuç sayfas�
 özet ve şüpheli davranış bulguları görünür. Kural tabanlıdır, yapay zeka modeli yok.
 
 ## Durum
-Şu anki faz: Faz 0 (kurulum)
+Şu anki faz: Faz 1 (cevap veren sunucu)
 
 ## Teknoloji
 - Backend: Python 3.14, FastAPI, Scapy (PcapReader), SQLite + SQLAlchemy, pytest
