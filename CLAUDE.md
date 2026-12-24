@@ -1,0 +1,39 @@
+# PCAP Analiz Sitesi
+
+Kullanıcı .pcap/.pcapng yükler, backend Scapy ile analiz eder, sonuç sayfasında
+özet ve şüpheli davranış bulguları görünür. Kural tabanlıdır, yapay zeka modeli yok.
+
+## Durum
+Şu anki faz: Faz 0 (kurulum)
+
+## Teknoloji
+- Backend: Python 3.14, FastAPI, Scapy (PcapReader), SQLite + SQLAlchemy, pytest
+- Frontend: React + Vite, düz JavaScript
+- Ortam: Windows, PowerShell, VS Code
+
+## Çalışma kuralları
+- Bu bir öğrenme projesi. Kodu Özgür yazar, Claude yönlendirir ve kontrol eder.
+- Claude açıkça istenmedikçe dosya değiştirmez, paket kurmaz, commit/push yapmaz.
+- Aynı anda tek küçük adım: ne/neden, başka konudan örnek, görev, kontrol, commit.
+- Takılınca sıra: sözlü ipucu, benzer örnek, boşluklu iskelet. Tam cevap sadece
+  "cevabı göster" denirse verilir.
+- Kütüphane eklemeden önce sorulur. Önce en basit çalışan hal yazılır.
+- Her faz sonunda durulur, 3 kısa soru sorulur, onay beklenir.
+- Anlatım kısa, sade ve Türkçe olur.
+
+## Güvenlik
+- pcap güvenilmeyen girdidir: çalıştırılmaz, sadece ayrıştırılır.
+- Parolalar maskelenir, gizli değerler .env içinde durur.
+- Bulgular "şüpheli" diliyle yazılır, kesin hüküm verilmez.
+- Korumalar (Faz 8) tamamlanmadan proje internete açılmaz.
+
+## Fazlar
+0 Kurulum, 1 Sunucu, 2 Dosya alma, 3 Paket sayma, 4 Özet ve akış, 5 pytest,
+6 Veritabanı, 7 Arka plan analizi, 8 Korumalar, 9 Dedektörler, 10 React,
+11 README ve temizlik, 12 Yayın
+
+## Komutlar
+Sanal ortamı etkinleştir (proje kökünde):
+```powershell
+.\backend\.venv\Scripts\Activate.ps1
+```

@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Gizli değerler
+.env
+
+# Veritabanı
+*.db
+*.sqlite3
+
+# Ağ kayıtları (kişisel veri içerebilir)
+*.pcap
+*.pcapng
+
+# Frontend
+node_modules/
+dist/
