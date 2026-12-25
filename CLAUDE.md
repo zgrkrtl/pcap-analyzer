@@ -7,12 +7,12 @@ Kullanıcı .pcap/.pcapng yükler, backend Scapy ile analiz eder, sonuç sayfas�
 Şu anki faz: Faz 3 (paket sayma)
 
 ### Kaldığımız yer
-- Biten: Faz 0, 1, 2. `backend/main.py` içinde `/health` ve `/upload` uçları var;
-  `/upload` dosyanın adını ve boyutunu döndürüyor.
-- Faz 3, Adım 1 bitti: `backend/make_sample.py` 5 paketlik `sample.pcap` üretiyor
-  (3 TCP port 80, 2 UDP port 53). Dosya git'e girmez, script ile yeniden üretilir.
-- Sıradaki: Adım 2, PcapReader ile dosyadaki paketleri saymak. Sonra bunu
-  `/upload`'a bağlamak.
+- Biten: Faz 0, 1, 2. `/upload` dosya adını, boyutunu ve `count_packets` ile paket
+  sayısını döndürüyor. `backend/make_sample.py` git'e girmeyen `sample.pcap`'i üretir.
+- Şu an: pcap olmayan dosyada 500 yerine 400 döndürmek; `count_packets`'i paket
+  sayısı, toplam bayt ve protokol dağılımı döndüren `analyze_pcap`'e çevirmek.
+- Sıradaki: commit, Faz 3 soruları, sonra Faz 4 (en çok konuşan IP/portlar, süre,
+  akış gruplama).
 
 Özgür yeni sohbette "kaldığımız yerden devam" derse Claude bu bölümü,
 `git log`, `git status` ve ilgili kod dosyalarını okur; nerede olduğumuzu 2-3
@@ -28,7 +28,9 @@ doğrudur. Claude bu bölümü her adım sonunda günceller.
 - Bu bir öğrenme projesi. Kodu Özgür yazar, Claude yönlendirir ve kontrol eder.
 - Claude açıkça istenmedikçe dosya değiştirmez, paket kurmaz, commit/push yapmaz.
   Tek istisna bu dosya: CLAUDE.md'yi Claude günceller, commit'i Özgür atar.
-- Aynı anda tek küçük adım: ne/neden, başka konudan örnek, görev, kontrol, commit.
+- Adım düzeni: ne/neden, başka konudan örnek, görev, kontrol. Adımlar orta boy
+  olsun: birbirine bağlı 2-3 iş tek adımda verilir, sonunda somut bir çıktı görünür.
+- Commit her küçük adımda değil, bir özellik bitince atılır.
 - Takılınca sıra: sözlü ipucu, benzer örnek, boşluklu iskelet. Tam cevap sadece
   "cevabı göster" denirse verilir.
 - Kütüphane eklemeden önce sorulur. Önce en basit çalışan hal yazılır.
