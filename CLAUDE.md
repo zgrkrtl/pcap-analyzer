@@ -4,15 +4,19 @@ Kullanıcı .pcap/.pcapng yükler, backend Scapy ile analiz eder, sonuç sayfas�
 özet ve şüpheli davranış bulguları görünür. Kural tabanlıdır, yapay zeka modeli yok.
 
 ## Durum
-Şu anki faz: Faz 3 (paket sayma)
+Şu anki faz: Faz 4 (özet ve akış)
 
 ### Kaldığımız yer
-- Biten: Faz 0, 1, 2. `/upload` dosya adını, boyutunu ve `count_packets` ile paket
-  sayısını döndürüyor. `backend/make_sample.py` git'e girmeyen `sample.pcap`'i üretir.
-- Şu an: pcap olmayan dosyada 500 yerine 400 döndürmek; `count_packets`'i paket
-  sayısı, toplam bayt ve protokol dağılımı döndüren `analyze_pcap`'e çevirmek.
-- Sıradaki: commit, Faz 3 soruları, sonra Faz 4 (en çok konuşan IP/portlar, süre,
-  akış gruplama).
+- Biten: Faz 0, 1, 2, 3. `/upload`, `analyze_pcap` ile özet döndürüyor: paket sayısı,
+  toplam bayt, protokoller. pcap olmayan dosyada 400 veriyor.
+  `backend/make_sample.py`, git'e girmeyen `sample.pcap`'i üretir.
+- Faz 4, Adım 1 bitti: analiz kodu `backend/analyzer.py`'de; özette süre, `top_ips`
+  (kaynak IP) ve `top_ports` (hedef port) var. Henüz commit'lenmedi.
+- Şu an: Adım 2, akış (flow) gruplama: `get_flow_key(packet)` ve özete `flows`.
+  Akışlar çift yönlü: cevap paketi, konuşmayı başlatanın akışına eklenir.
+- Sıradaki: commit, Faz 4 soruları, sonra Faz 5 (pytest).
+- Bilinen eksikler: içinde hiç paket olmayan pcap'te süre hesabı (Faz 5'te testle
+  gösterilecek), IPv6 adresleri, akış listesinde üst sınır (Faz 8).
 
 Özgür yeni sohbette "kaldığımız yerden devam" derse Claude bu bölümü,
 `git log`, `git status` ve ilgili kod dosyalarını okur; nerede olduğumuzu 2-3
