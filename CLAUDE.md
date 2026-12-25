@@ -4,7 +4,19 @@ Kullanıcı .pcap/.pcapng yükler, backend Scapy ile analiz eder, sonuç sayfas�
 özet ve şüpheli davranış bulguları görünür. Kural tabanlıdır, yapay zeka modeli yok.
 
 ## Durum
-Şu anki faz: Faz 2 (dosya alma)
+Şu anki faz: Faz 3 (paket sayma)
+
+### Kaldığımız yer
+- Biten: Faz 0, 1, 2. `backend/main.py` içinde `/health` ve `/upload` uçları var;
+  `/upload` dosyanın adını ve boyutunu döndürüyor.
+- Şu an: Faz 3, Adım 1. Özgür Scapy'yi kurup `backend/make_sample.py` ile 5
+  paketlik `sample.pcap` üretecek (3 TCP port 80, 2 UDP port 53).
+- Sıradaki: PcapReader ile dosyadaki paketleri saymak, sonra bunu `/upload`'a bağlamak.
+
+Özgür yeni sohbette "kaldığımız yerden devam" derse Claude bu bölümü,
+`git log`, `git status` ve ilgili kod dosyalarını okur; nerede olduğumuzu 2-3
+cümleyle özetler ve sıradaki adımdan sürdürür. Bu bölüm kodla çelişirse kod
+doğrudur. Claude bu bölümü her adım sonunda günceller.
 
 ## Teknoloji
 - Backend: Python 3.14, FastAPI, Scapy (PcapReader), SQLite + SQLAlchemy, pytest
@@ -14,6 +26,7 @@ Kullanıcı .pcap/.pcapng yükler, backend Scapy ile analiz eder, sonuç sayfas�
 ## Çalışma kuralları
 - Bu bir öğrenme projesi. Kodu Özgür yazar, Claude yönlendirir ve kontrol eder.
 - Claude açıkça istenmedikçe dosya değiştirmez, paket kurmaz, commit/push yapmaz.
+  Tek istisna bu dosya: CLAUDE.md'yi Claude günceller, commit'i Özgür atar.
 - Aynı anda tek küçük adım: ne/neden, başka konudan örnek, görev, kontrol, commit.
 - Takılınca sıra: sözlü ipucu, benzer örnek, boşluklu iskelet. Tam cevap sadece
   "cevabı göster" denirse verilir.
